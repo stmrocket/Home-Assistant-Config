@@ -100,32 +100,12 @@ automation:
           topic: cmnd/allir/irsend
           payload: '{"Protocol":"NEC","Bits":32,"Data":"0x00FF629D"}'
 
-  - alias: MQTT Christmas Show On
-    id: e2e0b58e-27e0-4e1a-857e-cbd85d015b86
-    trigger:
-      - platform: mqtt
-        topic: christmas/show
-        payload: "ON"
-    action:
-      - service: input_boolean.turn_on
-        entity_id: input_boolean.christmas_show
-
-  - alias: MQTT Christmas Show Off
-    id: e9c2cf8b-1ec9-494e-bbc7-bb896f27cfd9
-    trigger:
-      - platform: mqtt
-        topic: christmas/show
-        payload: "OFF"
-    action:
-      - service: input_boolean.turn_off
-        entity_id: input_boolean.christmas_show
-
   - alias: House Off For Christmas Show
     id: dc3848ec-9d7a-4f80-8c65-3cb926315859
     trigger:
       - platform: state
-        entity_id: input_boolean.christmas_show
-        to: "on"
+        entity_id: sensor.fpp_master_playlist
+        to: "Static_Preshow"
     action:
       - service: switch.turn_off
         entity_id:
@@ -135,19 +115,35 @@ automation:
           - group.landscape_lights
       - service: cover.close_cover
         entity_id: cover.office_blinds
+      - service: input_boolean.turn_on
+        entity_id: input_boolean.christmas_show
+
+  - alias: Christmas Amplifier On
+    id: 53aa026a-2b59-4aa5-a1fe-ac9db7026813
+    trigger:
+      - platform: state
+        entity_id: sensor.fpp_master_playlist
+        to: 
+          - "Show_Even"
+          - "Show_Odd"
+    action:      
+      - service: switch.turn_on
+        entity_id: switch.christmas_amplifier
 
   - alias: House On After Christmas Show
     id: 13cff086-4ed0-45a9-bdb9-79c77cca00a3
     trigger:
       - platform: state
-        entity_id: input_boolean.christmas_show
-        to: "off"
+        entity_id: sensor.fpp_master_playlist
+        to: "Static_Postshow"
     action:
       - service: switch.turn_on
         entity_id:
           - switch.outside_lights
           - switch.shed_outside_light
           - group.landscape_lights
+      - service: input_boolean.turn_off
+        entity_id: input_boolean.christmas_show
 
   - alias: Candles On at Dark When Home
     id: 43d4c5d9-071d-4604-9297-715e0251f132
