@@ -95,4 +95,10 @@ cards:
             name: All
             hold_action:
               action: more-info
-          - type: custom:gap-card
+          
+          - type: "custom:button-card"
+            entity: input_boolean.elk_away_on
+            color_type: icon
+            icon: mdi:exit-run
+            color: rgb(255, 255, 255)
+            name: Leaving
