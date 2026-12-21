@@ -45,7 +45,6 @@ card:
                 content:
                   type: entities
                   entities:
-                    - entity: input_boolean.christmas_show
                     - entity: sensor.fpp_master_playlist
                       name: Playlist
                     - entity: sensor.fpp_master_playlist_section
