@@ -135,7 +135,8 @@ automation:
     trigger:
       - platform: state
         entity_id: sensor.fpp_master_playlist
-        to: "Static_Postshow"
+        from: "Static_Postshow"
+        to: ""
     action:
       - service: switch.turn_on
         entity_id:
