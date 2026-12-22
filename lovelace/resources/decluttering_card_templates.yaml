@@ -583,17 +583,11 @@ media_card_den:
   card:
     type: picture-elements
     image: local/overlay.svg
-    card_mod:
-      style: |
-        ha-card {
-          --ha-card-background: none !important;
-          # box-shadow: none !important;
-        }                          
     elements:
       - type: conditional
         conditions:
           - entity: media_player.den_avr
-            state: "off"
+            state: 'off'
         elements:
           - aspect_ratio: 1/1
             entity_picture: /local/music_notes.jpg
@@ -614,7 +608,7 @@ media_card_den:
                 - padding: 0px
                 - background-color: var(--card-background-off)
                 - box-shadow: none
-                - "-webkit-box-shadow": none
+                - -webkit-box-shadow: none
                 - border-style: none
               entity_picture:
                 - height: 110%
@@ -656,8 +650,8 @@ media_card_den:
       - type: conditional
         conditions:
           - entity: media_player.den_avr
-            state: "on"
-        elements: 
+            state: 'on'
+        elements:
           - aspect_ratio: 1/1
             entity: media_player.den_tv_current_status
             show_icon: false
@@ -689,7 +683,7 @@ media_card_den:
                 - padding: 0px
                 - background-color: var(--card-background-off)
                 - box-shadow: none
-                - "-webkit-box-shadow": none
+                - -webkit-box-shadow: none
                 - border-style: none
               entity_picture:
                 - height: 110%
@@ -697,9 +691,8 @@ media_card_den:
                 - position: absolute
                 - transition: all 0.5s ease
                 - filter: blur(17px)
-            type: custom:button-card  
-
-          - icon: 'mdi:power-standby'
+            type: custom:button-card
+          - icon: mdi:power-standby
             template: music_card_speaker_button
             entity: media_player.[[entity]]
             style:
@@ -715,51 +708,56 @@ media_card_den:
               haptic: medium
             hold_action:
               action: none
-            type: 'custom:button-card'   
-          - type: custom:mod-card
-            style:
-              "--mini-media-player-icon-color": var(--text-color)
-              "--mini-media-player-base-color": var(--text-color)
-              "--mini-media-player-accent-color": var(--accent-color)
-              border-top-left-radius: 0px !important
-              border-top-right-radius: 0px !important
-              width: 100%
-              transform: translate(0%, -100%)
-              border-style: none
-              border-color: rgba(0,0,0,0.0)
-            card:
-              artwork: none
-              entity: media_player.den_tv_current_status
-              group: false
-              icon: mdi:speaker
-              hide:
-                controls: true
-                icon: true
-                name: true
-                power: true
-                runtime: false
-                source: true
-                volume: true
-                progress: true
-              hold_action:
-                action: none
-              tap_action:
-                action: none
-              info: scroll
-              source: true
-              card_mod:
-                style: |
-                  .mmp-player {
-                    background: var(--mini-media-player-mmp) !important;
-                    border-top-left-radius: 0px !important;
-                    border-top-right-radius: 0px !important;
-                    border-style: none !important;
-                    border-color: rgba(0,0,0,0.0) !important;
-                  }      
-                  .entity__info {
-                    max-width: 95% !important; #change this if you want the scrolling info to be wider/smaller
-                  }                           
-              type: custom:mini-media-player
+            type: custom:button-card
+          - type: conditional
+            conditions:
+              - entity: media_player.den_tv_jellyfin
+                state_not: unavailable
+            elements:
+              - type: custom:mod-card
+                style:
+                  --mini-media-player-icon-color: var(--text-color)
+                  --mini-media-player-base-color: var(--text-color)
+                  --mini-media-player-accent-color: var(--accent-color)
+                  border-top-left-radius: 0px !important
+                  border-top-right-radius: 0px !important
+                  width: 100%
+                  transform: translate(0%, -100%)
+                  border-style: none
+                  border-color: rgba(0,0,0,0.0)
+                card:
+                  artwork: none
+                  entity: media_player.den_tv_jellyfin
+                  group: false
+                  icon: mdi:speaker
+                  hide:
+                    controls: true
+                    icon: true
+                    name: true
+                    power: true
+                    runtime: false
+                    source: true
+                    volume: true
+                    progress: false
+                  hold_action:
+                    action: none
+                  tap_action:
+                    action: none
+                  info: scroll
+                  source: true
+                  card_mod:
+                    style: |
+                      .mmp-player {
+                        background: var(--mini-media-player-mmp) !important;
+                        border-top-left-radius: 0px !important;
+                        border-top-right-radius: 0px !important;
+                        border-style: none !important;
+                        border-color: rgba(0,0,0,0.0) !important;
+                      }      
+                      .entity__info {
+                        max-width: 95% !important; #change this if you want the scrolling info to be wider/smaller
+                      }                           
+                  type: custom:mini-media-player
           - icon: mdi:pause-circle
             aspect_ratio: 1/1
             show_name: false
@@ -791,7 +789,7 @@ media_card_den:
             hold_action:
               action: none
             type: custom:button-card
-          - icon: 'mdi:volume-mute'
+          - icon: mdi:volume-mute
             template: music_card_speaker_button
             entity: media_player.den_stereo
             style:
@@ -802,11 +800,11 @@ media_card_den:
             tap_action:
               action: call-service
               service: script.den_avr_mute
-              haptic: medium          
+              haptic: medium
             hold_action:
-              action: none     
-            type: 'custom:button-card'            
-          - icon: 'mdi:volume-minus'
+              action: none
+            type: custom:button-card
+          - icon: mdi:volume-minus
             template: music_card_speaker_button
             entity: media_player.den_avr
             style:
@@ -819,16 +817,16 @@ media_card_den:
               service: media_player.volume_down
               service_data:
                 entity_id: media_player.den_avr
-              haptic: medium       
+              haptic: medium
             hold_action:
               action: call-service
               service: media_player.volume_down
               service_data:
                 entity_id: media_player.den_avr
-              haptic: medium       
+              haptic: medium
               repeat: 300
-            type: 'custom:button-card'            
-          - icon: 'mdi:volume-plus'
+            type: custom:button-card
+          - icon: mdi:volume-plus
             template: music_card_speaker_button
             entity: media_player.den_avr
             style:
@@ -841,15 +839,21 @@ media_card_den:
               service: media_player.volume_up
               service_data:
                 entity_id: media_player.den_avr
-              haptic: medium          
+              haptic: medium
             hold_action:
               action: call-service
               service: media_player.volume_up
               service_data:
                 entity_id: media_player.den_avr
-              haptic: medium          
+              haptic: medium
               repeat: 300
-            type: 'custom:button-card'  
+            type: custom:button-card
+    card_mod:
+      style: |
+        ha-card {
+          --ha-card-background: none !important;
+          # box-shadow: none !important;
+        }                          
 
 weather_static:
   card:
