@@ -373,3 +373,24 @@ script:
           entity_id: select.den_den_av
         data:
           option: Listen to NuVo
+
+automation:
+  - alias: TV On With Receiver
+    id: 8733146e-1eb1-4bea-9db7-b59d876ea84f
+    trigger:
+      - platform: state
+        entity_id: media_player.den_avr
+        to: "on"
+    action:
+    - service: switch.turn_on
+      entity_id: switch.den_tv
+
+  - alias: TV Off With Receiver
+    id: 93983794-beac-4597-a93a-388531f942bb
+    trigger:
+      - platform: state
+        entity_id: media_player.den_avr
+        to: "off"
+    action:
+    - service: switch.turn_off
+      entity_id: switch.den_tv

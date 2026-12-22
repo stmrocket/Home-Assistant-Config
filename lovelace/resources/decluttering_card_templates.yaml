@@ -693,7 +693,25 @@ media_card_den:
                 - position: absolute
                 - transition: all 0.5s ease
                 - filter: blur(17px)
-            type: custom:button-card
+            type: custom:button-card  
+
+          - icon: 'mdi:power-standby'
+            template: music_card_speaker_button
+            entity: media_player.[[entity]]
+            style:
+              right: 80%
+              top: 10%
+              height: 10%
+              width: 10%
+            tap_action:
+              action: call-service
+              service: media_player.toggle
+              service_data:
+                entity_id: media_player.den_avr
+              haptic: medium
+            hold_action:
+              action: none
+            type: 'custom:button-card'   
           - type: custom:mod-card
             style:
               "--mini-media-player-icon-color": var(--text-color)
