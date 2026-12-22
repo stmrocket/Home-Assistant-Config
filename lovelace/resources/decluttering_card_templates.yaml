@@ -645,7 +645,11 @@ media_card_den:
                 - border-radius: 50%
                 - place-self: center
             tap_action:
-              action: none
+              action: call-service
+              service: media_player.toggle
+              service_data:
+                entity_id: media_player.den_avr
+              haptic: medium
             hold_action:
               action: none
             type: custom:button-card
