@@ -52,9 +52,7 @@ card:
                     - entity: sensor.fpp_master_sequence
                       name: Sequence
                     - entity: switch.christmas_amplifier
-                      name: Amplifier
-                    - entity: switch.christmas_security_lights
-                      name: Security Lights      
+                      name: Amplifier   
                     - type: "custom:time-picker-card"
                       entity: input_datetime.amplifier_shutdown_time
                       name: Amplifier Off
